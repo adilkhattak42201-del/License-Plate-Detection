@@ -1,33 +1,48 @@
-<p align="center"><img src="banner.svg" alt="License Plate Detection" width="100%"></p>
+<p align="center">
+  <img src="banner.svg" width="100%" alt="License Plate Detection — YOLOv8 and OpenCV pipeline for vehicle plate detection" />
+</p>
 
 # License Plate Detection
 
-Detects and reads vehicle license plates from images using computer vision and Python.
+Vehicle license plate detection with **YOLOv8** and **OpenCV**, trained and evaluated on an annotated plate dataset.
 
-## Problem
-<!-- 2-3 lines: kaunsa masla hal kiya gaya hai -->
+## Pipeline
 
-## Dataset
-<!-- Dataset ka naam aur rows/columns kitne hain -->
+1. Dataset audit — image quality, bounding-box statistics and integrity checks
+2. Train YOLOv8n on the annotated dataset
+3. Run detection on images and video with OpenCV
+4. Save the best weights to `best.pt`
 
-## Tools
-Python · Computer Vision · OCR
+## Files
 
-## Approach
-1. Data load aur cleaning
-2. Exploratory analysis
-3. Model / analysis
-4. Evaluation
+| File | Description |
+|---|---|
+| `licence_number_plyte.ipynb` | Training and detection notebook |
+| `best.pt` | Trained YOLOv8 weights |
+| `license_plate_bbox_statistics.csv` | Bounding-box statistics |
+| `license_plate_image_quality.csv` | Image quality report |
+| `license_plate_integrity_audit.csv` | Dataset integrity audit |
+| `license_plate_dataset_analysis.csv` | Dataset summary |
+| `results.csv` | Training results |
 
-## Result
-<!-- Asal number likho, jaise Accuracy: __% -->
+## Requirements
 
-## How to run
+```bash
+pip install ultralytics opencv-python pandas matplotlib jupyter
 ```
-pip install -r requirements.txt
-jupyter notebook
+
+## Run
+
+```bash
+jupyter notebook licence_number_plyte.ipynb
 ```
+
+## Next steps
+
+- Add OCR (for example Tesseract or EasyOCR) to read the plate characters
+- Fine-tune on more regional plate styles
 
 ## Author
-Muhammad Adil · AI & Data Science, SZABIST ZABTech, Karachi
-[GitHub](https://github.com/adilkhattak42201-del)
+
+**Muhammad Adil** — AI & Data Science, SZABIST ZABTech, Karachi
+[GitHub](https://github.com/adilkhattak42201-del) · [LinkedIn](https://www.linkedin.com/in/muhammad-adil-744b2a35a/) · [Email](mailto:adilkhattak42201@gmail.com)
